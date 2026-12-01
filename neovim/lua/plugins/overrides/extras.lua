@@ -96,6 +96,26 @@ return {
       end
     end,
   },
+  -- lang.nix
+  {
+    "neovim/nvim-lspconfig",
+    opts = function(_, opts)
+      if LazyVim.has_extra("lang.nix") then
+        return vim.tbl_deep_extend("force", opts, {
+          servers = {
+            nil_ls = {
+              nix = {
+                flake = {
+                  autoArchive = true,
+                },
+              },
+            },
+            nixd = {},
+          },
+        })
+      end
+    end,
+  },
   -- lang.typescript.biome, formatting.prettier
   {
     "stevearc/conform.nvim",
@@ -126,6 +146,37 @@ return {
       end
     end,
   },
+  -- lang.typescript.oxc
+  {
+    "stevearc/conform.nvim",
+    opts = function(_, opts)
+      if LazyVim.has_extra("lang.typescript.oxc") then
+        return vim.tbl_deep_extend("force", opts, {
+          formatters_by_ft = {
+            yaml = { "oxfmt" },
+          },
+        })
+      end
+    end,
+  },
+  {
+    "nvim-mini/mini.icons",
+    opts = {
+      file = vim
+        .iter({
+          ".oxfmtrc.json",
+          ".oxfmtrc.jsonc",
+          ".oxlintrc.json",
+          ".oxlintrc.jsonc",
+          "oxfmt.config.ts",
+          "oxlint.config.ts",
+        })
+        :fold({}, function(acc, k)
+          acc[k] = { glyph = "", hl = "MiniIconsAzure" }
+          return acc
+        end),
+    },
+  },
   -- lang.typescript.tsc
   {
     "neovim/nvim-lspconfig",
@@ -138,6 +189,9 @@ return {
                 typescript = {
                   inlayHints = {
                     variableTypes = { enabled = true },
+                  },
+                  preferences = {
+                    importModuleSpecifier = "non-relative",
                   },
                 },
               },

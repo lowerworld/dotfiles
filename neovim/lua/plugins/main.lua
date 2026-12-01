@@ -96,14 +96,22 @@ return {
     },
   },
   {
+    "mawkler/modicator.nvim",
+    dependencies = { "folke/tokyonight.nvim" },
+    opts = {
+      highlights = {
+        use_cursorline_background = true,
+      },
+    },
+  },
+  {
     "vuki656/package-info.nvim",
     dependencies = { "MunifTanjim/nui.nvim" },
     event = "BufRead package.json",
     opts = {},
   },
   {
-    -- "gisketch/triforce.nvim",
-    "DrKJeff16/triforce.nvim",
+    "gisketch/triforce.nvim",
     dependencies = { "nvzone/volt" },
     event = "VeryLazy",
     opts = {
