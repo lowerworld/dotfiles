@@ -1,0 +1,2 @@
+data:
+  homebrewPrefix: {{ eq .chezmoi.os "darwin" | ternary "/opt/homebrew" "/home/linuxbrew/.linuxbrew" | toYaml -}}
